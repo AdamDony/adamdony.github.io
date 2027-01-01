@@ -21,3 +21,36 @@ footer{background:var(--ink);color:white}footer a{color:white}.mail{font:normal 
 .cvbar,.cvmail,.cv header,.cv .actions,.cv .social,.cv .hero img,.cv #research,.cv footer,.cv .flt,.cv #more,.cv #cnt{display:none}
 .cv .cvbar{display:flex;align-items:center;justify-content:space-between;padding:20px 0}.cv .cvmail{display:inline}.cv .intro{width:100%;padding:25px 0}.cv .lead{max-width:70ch;margin:14px 0}.cv .band{padding:28px 0;background:white!important}.cv .in{max-width:960px}
 @media print{.cv .cvbar{display:none}.cv .in{width:100%}.cv,.cv p,.cv small,.cv h3,.cv #sw a,.cv .f{font-size:10pt;line-height:1.35}.cv h1{font-size:24pt}.cv h2{font-size:16pt;margin-bottom:10px}.cv .band,.cv .st,.cv #pubs li,.cv #sw li,.cv .ls li{padding:7px 0}.cv li,.cv .st{break-inside:avoid}.cv h2,.cv h3{break-after:avoid}.cv .two,.cv #sw,.cv #pubs li{display:block}.cv .n,.cv .y{float:right;margin-left:10px}.cv .two h3{margin-top:10px}}
+.cv .cvmail,.direct{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.direct{margin-top:16px;font-size:clamp(17px,2vw,22px)}
+.mail{font-size:clamp(19px,5.9vw,48px)}
+@media(min-width:1061px){.hero img{object-fit:contain;object-position:right bottom;mask-image:linear-gradient(90deg,transparent,#000 23%),linear-gradient(transparent,#000 9%);mask-composite:intersect}}
+@media(max-width:375px){.social{column-gap:14px;row-gap:0}}
+.card{position:relative}
+.card:before{content:"";position:absolute;left:28px;right:28px;top:0;height:3px;border-radius:4px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.card:is(:hover,:focus-visible,[aria-expanded=true]):before{transform:scaleX(1)}
+@media(prefers-reduced-motion:no-preference){
+.card{transition:box-shadow .24s,transform .24s,background .24s}
+.card:is(:hover,:focus-visible){transform:translateY(-4px);box-shadow:0 10px 22px #16473f13}
+.card:before{transition:transform .32s ease-out}
+.card svg{transition:transform .26s}
+.card:is(:hover,:focus-visible) svg{transform:translateX(4px)}
+.actions .primary span{transition:transform .2s}
+.actions .primary:is(:hover,:focus-visible) span{transform:translateY(3px)}
+}
+.art{position:absolute;z-index:-1;right:0;bottom:0;width:min(56%,920px);aspect-ratio:3/2;max-height:100%;mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(transparent,#000 7%);mask-composite:intersect}
+.hero .art img{position:static;display:block;width:100%;height:auto;mask-image:none;margin:0}
+.routes{position:absolute;inset:0;width:100%;height:auto;pointer-events:none;stroke:white;stroke-width:2}
+.routes path{stroke-dasharray:1;opacity:.85}
+.routes circle{fill:#e88829;stroke-width:1.5}
+@media(min-width:901px){.hero{display:grid;align-items:center;min-height:min(37.34vw,614px)}}
+@media(max-width:900px){.art{position:relative;width:100%;mask-image:linear-gradient(transparent,#000 9%);margin-top:-1%}}
+.cv .art{display:none}.cv .hero{min-height:0}
+@media(prefers-reduced-motion:no-preference){
+.routes path{animation:trace 2.8s ease-in-out both}
+.routes .roadline{animation-delay:.45s}
+.routes circle{animation:locate 1s 2.5s both}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes locate{from{opacity:0}to{opacity:1}}
+}
+@media(max-width:480px){.social{display:grid;grid-template-columns:max-content max-content;gap:0 28px}.social a{min-height:44px}}
